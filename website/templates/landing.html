@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Thoughts in, clutter out.</h1>
+    <p class="lead">Blush Notes is a small, pink, private place for lists, ideas and things you'd otherwise forget.</p>
+    <p class="actions"><a class="button big" href="{{ url_for('auth.sign_up') }}">Start writing</a> <a href="{{ url_for('auth.login') }}">I have an account</a></p>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="note butter"><h2>Groceries</h2><p>Lemons, basil, the good pasta</p></div>
+    <div class="note blush"><h2>Song idea</h2><p>Start on the minor chord, lift in the chorus</p></div>
+    <div class="note mint"><h2>Library</h2><p>Return Middlemarch by Friday</p></div>
+  </div>
+</section>
+<section class="features">
+  <div><h2>Find it fast</h2><p>Search every note, or filter by colour.</p></div>
+  <div><h2>Keep it tidy</h2><p>Pin what matters and archive what's done.</p></div>
+  <div><h2>Take it with you</h2><p>Download all your notes whenever you like.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Account | Blush Notes{% endblock %}
+{% block content %}
+<h1>Account</h1>
+<p class="lead">Logged in as {{ current_user.email }}</p>
+<div class="settings">
+<section class="panel"><h2>Download your notes</h2><p>Get every note, including archived ones, as a JSON file.</p><a class="button" href="{{ url_for('views.export') }}">Download notes</a></section>
+<form class="panel" action="{{ url_for('auth.change_password') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Change password</h2>
+  <label for="current">Current password</label><input type="password" id="current" name="current" required autocomplete="current-password">
+  <label for="password">New password</label><input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+  <label for="confirmation">Confirm new password</label><input type="password" id="confirmation" name="confirmation" required minlength="8" autocomplete="new-password">
+  <button>Change password</button></form>
+<form class="panel" action="{{ url_for('auth.delete_account') }}" method="post" data-confirm="Delete your account and every note? This can't be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Delete account</h2><p>This permanently removes your account and all your notes.</p>
+  <label for="delete-current">Your password</label><input type="password" id="delete-current" name="current" required autocomplete="current-password">
+  <button class="danger">Delete account</button></form>
+</div>
+{% endblock %}

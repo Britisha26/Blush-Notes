@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, pink, private place for your notes.">
+  <title>{% block title %}Blush Notes{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="{{ url_for('views.home') }}">Blush Notes</a>
+    <nav aria-label="Main">
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('views.home') }}"{% if request.endpoint == 'views.home' %} aria-current="page"{% endif %}>Notes</a>
+      <a href="{{ url_for('views.archive') }}"{% if request.endpoint == 'views.archive' %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ url_for('auth.account') }}"{% if request.endpoint == 'auth.account' %} aria-current="page"{% endif %}>Account</a>
+      <form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Log out</button></form>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}">Log in</a>
+      <a class="button" href="{{ url_for('auth.sign_up') }}">Sign up</a>
+      {% endif %}
+    </nav>
+  </div></header>
+  <main id="main" class="wrap">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ 'bad' if category == 'error' else 'good' }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><p>&copy; 2022 BriTisha &amp; Co</p></footer>
+</body>
+</html>

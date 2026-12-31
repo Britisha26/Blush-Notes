@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit note' if note.id else 'New note' }} | Blush Notes{% endblock %}
+{% block content %}
+<form method="post" class="panel editor"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>{{ 'Edit note' if note.id else 'New note' }}</h1>
+  <label for="title">Title <span class="muted">(optional)</span></label>
+  <input id="title" name="title" maxlength="{{ max_title }}" value="{{ note.title }}">
+  <label for="note">Note</label>
+  <textarea id="note" name="note" rows="10" required maxlength="{{ max_body }}">
+{{ note.data }}</textarea>
+  <fieldset><legend>Colour</legend>
+  {% for c in colours %}<label class="swatch {{ c }}"><input type="radio" name="colour" value="{{ c }}"{% if note.colour == c %} checked{% endif %}> {{ c|capitalize }}</label>{% endfor %}
+  </fieldset>
+  <p class="actions"><button>Save note</button> <a href="{{ url_for('views.archive' if note.archived else 'views.home') }}">Cancel</a></p>
+</form>
+{% endblock %}

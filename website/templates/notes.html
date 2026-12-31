@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Archive' if archived else 'Notes' }} | Blush Notes{% endblock %}
+{% macro act(note, action, label) %}
+<form action="{{ url_for('views.note_action', note_id=note.id, action=action) }}" method="post"{% if action == 'delete' %} data-confirm="Delete this note? This can't be undone."{% endif %}><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">{{ label }}<span class="sr"> {{ note.title or 'untitled note' }}</span></button></form>
+{% endmacro %}
+{% block content %}
+<div class="heading"><h1>{{ 'Archive' if archived else current_user.first_name ~ "'s notes" }}</h1>
+{% if not archived %}<a class="button big" href="{{ url_for('views.new_note') }}">Add note</a>{% endif %}</div>
+<form class="filters" role="search">
+  <div><label for="q">Search</label><input type="search" id="q" name="q" value="{{ search }}"></div>
+  <div><label for="colour">Colour</label><select id="colour" name="colour"><option value="">All colours</option>{% for c in colours %}<option value="{{ c }}"{% if c == colour %} selected{% endif %}>{{ c|capitalize }}</option>{% endfor %}</select></div>
+  <button>Filter</button>
+  {% if search or colour %}<a href="{{ url_for(request.endpoint) }}">Clear</a>{% endif %}
+</form>
+{% if notes %}
+<div class="grid">
+  {% for note in notes %}
+  <article class="note {{ note.colour }}">
+    {% if note.pinned %}<p class="pin">Pinned</p>{% endif %}
+    {% if note.title %}<h2>{{ note.title }}</h2>{% endif %}
+    <p class="body">{{ note.data|truncate(420) }}</p>
+    <p class="date">Edited {{ note.updated.day }} {{ note.updated.strftime('%b %Y') }}</p>
+    <div class="tools">
+      <a href="{{ url_for('views.edit_note', note_id=note.id) }}">Edit<span class="sr"> {{ note.title or 'untitled note' }}</span></a>
+      {% if not archived %}{{ act(note, 'pin', 'Unpin' if note.pinned else 'Pin') }}{% endif %}
+      {{ act(note, 'archive', 'Restore' if archived else 'Archive') }}
+      {{ act(note, 'delete', 'Delete') }}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% elif search or colour %}<p class="empty">No notes match. Try a different search or colour.</p>
+{% elif archived %}<p class="empty">Nothing archived. Notes you archive will wait here.</p>
+{% else %}<p class="empty">No notes yet. Add your first one and it'll show up here.</p>{% endif %}
+{% endblock %}
